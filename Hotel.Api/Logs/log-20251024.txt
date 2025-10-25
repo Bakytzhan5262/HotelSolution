@@ -1,0 +1,795 @@
+2025-10-24 22:16:21.841 +05:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+2025-10-24 22:16:21.939 +05:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+2025-10-24 22:16:21.950 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:16:21.957 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 22:16:21.975 +05:00 [INF] Applying migration '20251024171611_InitialCreate'.
+2025-10-24 22:16:22.008 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoles" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetRoles" PRIMARY KEY,
+    "Name" TEXT NULL,
+    "NormalizedName" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL
+);
+2025-10-24 22:16:22.013 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUsers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetUsers" PRIMARY KEY,
+    "UserName" TEXT NULL,
+    "NormalizedUserName" TEXT NULL,
+    "Email" TEXT NULL,
+    "NormalizedEmail" TEXT NULL,
+    "EmailConfirmed" INTEGER NOT NULL,
+    "PasswordHash" TEXT NULL,
+    "SecurityStamp" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL,
+    "PhoneNumber" TEXT NULL,
+    "PhoneNumberConfirmed" INTEGER NOT NULL,
+    "TwoFactorEnabled" INTEGER NOT NULL,
+    "LockoutEnd" TEXT NULL,
+    "LockoutEnabled" INTEGER NOT NULL,
+    "AccessFailedCount" INTEGER NOT NULL
+);
+2025-10-24 22:16:22.023 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Products" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "Price" decimal(18,2) NOT NULL,
+    "Description" TEXT NULL
+);
+2025-10-24 22:16:22.027 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoleClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetRoleClaims" PRIMARY KEY AUTOINCREMENT,
+    "RoleId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetRoleClaims_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE
+);
+2025-10-24 22:16:22.036 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetUserClaims" PRIMARY KEY AUTOINCREMENT,
+    "UserId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetUserClaims_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 22:16:22.040 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserLogins" (
+    "LoginProvider" TEXT NOT NULL,
+    "ProviderKey" TEXT NOT NULL,
+    "ProviderDisplayName" TEXT NULL,
+    "UserId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserLogins" PRIMARY KEY ("LoginProvider", "ProviderKey"),
+    CONSTRAINT "FK_AspNetUserLogins_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 22:16:22.047 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserRoles" (
+    "UserId" TEXT NOT NULL,
+    "RoleId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserRoles" PRIMARY KEY ("UserId", "RoleId"),
+    CONSTRAINT "FK_AspNetUserRoles_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_AspNetUserRoles_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 22:16:22.057 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserTokens" (
+    "UserId" TEXT NOT NULL,
+    "LoginProvider" TEXT NOT NULL,
+    "Name" TEXT NOT NULL,
+    "Value" TEXT NULL,
+    CONSTRAINT "PK_AspNetUserTokens" PRIMARY KEY ("UserId", "LoginProvider", "Name"),
+    CONSTRAINT "FK_AspNetUserTokens_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 22:16:22.066 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetRoleClaims_RoleId" ON "AspNetRoleClaims" ("RoleId");
+2025-10-24 22:16:22.070 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "RoleNameIndex" ON "AspNetRoles" ("NormalizedName");
+2025-10-24 22:16:22.076 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserClaims_UserId" ON "AspNetUserClaims" ("UserId");
+2025-10-24 22:16:22.080 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserLogins_UserId" ON "AspNetUserLogins" ("UserId");
+2025-10-24 22:16:22.086 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserRoles_RoleId" ON "AspNetUserRoles" ("RoleId");
+2025-10-24 22:16:22.090 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "EmailIndex" ON "AspNetUsers" ("NormalizedEmail");
+2025-10-24 22:16:22.095 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "UserNameIndex" ON "AspNetUsers" ("NormalizedUserName");
+2025-10-24 22:16:22.099 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20251024171611_InitialCreate', '8.0.8');
+2025-10-24 22:16:56.580 +05:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:16:56.623 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:16:56.638 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 22:16:56.653 +05:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-24 22:16:56.766 +05:00 [INF] User profile is available. Using 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-24 22:16:56.776 +05:00 [INF] Creating key {908fb661-a2ef-41e1-a3ad-90b93ca88379} with creation date 2025-10-24 17:16:56Z, activation date 2025-10-24 17:16:56Z, and expiration date 2026-01-22 17:16:56Z.
+2025-10-24 22:16:56.795 +05:00 [INF] Writing data to file 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys\key-908fb661-a2ef-41e1-a3ad-90b93ca88379.xml'.
+2025-10-24 22:16:56.836 +05:00 [INF] Now listening on: http://localhost:5000
+2025-10-24 22:16:56.840 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-24 22:16:56.841 +05:00 [INF] Hosting environment: Production
+2025-10-24 22:16:56.842 +05:00 [INF] Content root path: C:\Projects\HotelSolution\Hotel.Api
+2025-10-24 22:17:46.916 +05:00 [INF] Application is shutting down...
+2025-10-24 22:18:05.603 +05:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:18:05.646 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:18:05.658 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 22:18:05.679 +05:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-24 22:18:05.696 +05:00 [INF] User profile is available. Using 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-24 22:18:05.765 +05:00 [INF] Now listening on: http://localhost:5000
+2025-10-24 22:18:05.768 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-24 22:18:05.769 +05:00 [INF] Hosting environment: Development
+2025-10-24 22:18:05.770 +05:00 [INF] Content root path: C:\Projects\HotelSolution\Hotel.Api
+2025-10-24 22:18:40.688 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-10-24 22:18:40.719 +05:00 [INF] HTTP GET /swagger responded 301 in 11.1350 ms
+2025-10-24 22:18:40.733 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 301 0 null 46.1019ms
+2025-10-24 22:18:40.741 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-24 22:18:40.786 +05:00 [INF] HTTP GET /swagger/index.html responded 200 in 42.3811 ms
+2025-10-24 22:18:40.789 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 47.7819ms
+2025-10-24 22:18:40.850 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui.css - null null
+2025-10-24 22:18:40.874 +05:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2025-10-24 22:18:40.875 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-bundle.js - null null
+2025-10-24 22:18:40.878 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-standalone-preset.js - null null
+2025-10-24 22:18:40.880 +05:00 [INF] HTTP GET /swagger/swagger-ui.css responded 200 in 26.4052 ms
+2025-10-24 22:18:40.889 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui.css - 200 152034 text/css 38.9686ms
+2025-10-24 22:18:40.891 +05:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2025-10-24 22:18:40.897 +05:00 [INF] HTTP GET /swagger/swagger-ui-standalone-preset.js responded 200 in 11.0224 ms
+2025-10-24 22:18:40.900 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-standalone-preset.js - 200 230280 text/javascript 21.8128ms
+2025-10-24 22:18:40.904 +05:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2025-10-24 22:18:40.906 +05:00 [INF] HTTP GET /swagger/swagger-ui-bundle.js responded 200 in 25.4561 ms
+2025-10-24 22:18:40.910 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/swagger-ui-bundle.js - 200 1456926 text/javascript 34.3707ms
+2025-10-24 22:18:41.164 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 22:18:41.183 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/favicon-32x32.png - null null
+2025-10-24 22:18:41.185 +05:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2025-10-24 22:18:41.187 +05:00 [INF] HTTP GET /swagger/favicon-32x32.png responded 200 in 1.8836 ms
+2025-10-24 22:18:41.190 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/favicon-32x32.png - 200 628 image/png 7.1816ms
+2025-10-24 22:18:41.265 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 97.3302 ms
+2025-10-24 22:18:41.267 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 103.2549ms
+2025-10-24 22:20:05.727 +05:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/Account/register - application/json 65
+2025-10-24 22:20:05.733 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-10-24 22:20:05.805 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.AccountController.Register (Hotel.Api)'
+2025-10-24 22:20:05.827 +05:00 [INF] Route matched with {action = "Register", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(Hotel.Core.DTOs.Auth.RegisterDto) on controller Hotel.Api.Controllers.AccountController (Hotel.Api).
+2025-10-24 22:20:06.122 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedUserName_0='?' (Size = 19)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."Email", "a"."EmailConfirmed", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2025-10-24 22:20:06.137 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 19)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."Email", "a"."EmailConfirmed", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2025-10-24 22:20:06.261 +05:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 36), @p1='?' (DbType = Int32), @p2='?' (Size = 36), @p3='?' (Size = 19), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = DateTimeOffset), @p7='?' (Size = 19), @p8='?' (Size = 19), @p9='?' (Size = 84), @p10='?', @p11='?' (DbType = Boolean), @p12='?' (Size = 32), @p13='?' (DbType = Boolean), @p14='?' (Size = 19)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AspNetUsers" ("Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+2025-10-24 22:20:06.273 +05:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-24 22:20:06.282 +05:00 [INF] Executed action Hotel.Api.Controllers.AccountController.Register (Hotel.Api) in 448.7341ms
+2025-10-24 22:20:06.285 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.AccountController.Register (Hotel.Api)'
+2025-10-24 22:20:06.290 +05:00 [INF] HTTP POST /api/Account/register responded 200 in 557.7073 ms
+2025-10-24 22:20:06.296 +05:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/Account/register - 200 null application/json; charset=utf-8 568.9296ms
+2025-10-24 22:21:19.124 +05:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/Account/login - application/json 65
+2025-10-24 22:21:19.133 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.AccountController.Login (Hotel.Api)'
+2025-10-24 22:21:19.138 +05:00 [INF] Route matched with {action = "Login", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Hotel.Core.DTOs.Auth.LoginDto) on controller Hotel.Api.Controllers.AccountController (Hotel.Api).
+2025-10-24 22:21:19.191 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 19)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."Email", "a"."EmailConfirmed", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2025-10-24 22:21:19.305 +05:00 [INF] Executed action Hotel.Api.Controllers.AccountController.Login (Hotel.Api) in 162.9059ms
+2025-10-24 22:21:19.309 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.AccountController.Login (Hotel.Api)'
+2025-10-24 22:21:19.310 +05:00 [ERR] HTTP POST /api/Account/login responded 500 in 177.8491 ms
+System.ArgumentOutOfRangeException: IDX10720: Unable to create KeyedHashAlgorithm for algorithm 'HS256', the key size must be greater than: '256' bits, key has '208' bits. (Parameter 'keyBytes')
+   at Microsoft.IdentityModel.Tokens.CryptoProviderFactory.ValidateKeySize(Byte[] keyBytes, String algorithm, Int32 expectedNumberOfBytes)
+   at Microsoft.IdentityModel.Tokens.CryptoProviderFactory.CreateKeyedHashAlgorithm(Byte[] keyBytes, String algorithm)
+   at Microsoft.IdentityModel.Tokens.SymmetricSignatureProvider.CreateKeyedHashAlgorithm()
+   at Microsoft.IdentityModel.Tokens.DisposableObjectPool`1.CreateInstance()
+   at Microsoft.IdentityModel.Tokens.DisposableObjectPool`1.Allocate()
+   at Microsoft.IdentityModel.Tokens.SymmetricSignatureProvider.GetKeyedHashAlgorithm(Byte[] keyBytes, String algorithm)
+   at Microsoft.IdentityModel.Tokens.SymmetricSignatureProvider.Sign(Byte[] input)
+   at Microsoft.IdentityModel.JsonWebTokens.JwtTokenUtilities.CreateEncodedSignature(String input, SigningCredentials signingCredentials)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.WriteToken(SecurityToken token)
+   at Hotel.Api.Controllers.AccountController.CreateToken(AppUser user) in C:\Projects\HotelSolution\Hotel.Api\Controllers\AccountController.cs:line 70
+   at Hotel.Api.Controllers.AccountController.Login(LoginDto dto) in C:\Projects\HotelSolution\Hotel.Api\Controllers\AccountController.cs:line 45
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2025-10-24 22:21:19.394 +05:00 [ERR] An unhandled exception has occurred while executing the request.
+System.ArgumentOutOfRangeException: IDX10720: Unable to create KeyedHashAlgorithm for algorithm 'HS256', the key size must be greater than: '256' bits, key has '208' bits. (Parameter 'keyBytes')
+   at Microsoft.IdentityModel.Tokens.CryptoProviderFactory.ValidateKeySize(Byte[] keyBytes, String algorithm, Int32 expectedNumberOfBytes)
+   at Microsoft.IdentityModel.Tokens.CryptoProviderFactory.CreateKeyedHashAlgorithm(Byte[] keyBytes, String algorithm)
+   at Microsoft.IdentityModel.Tokens.SymmetricSignatureProvider.CreateKeyedHashAlgorithm()
+   at Microsoft.IdentityModel.Tokens.DisposableObjectPool`1.CreateInstance()
+   at Microsoft.IdentityModel.Tokens.DisposableObjectPool`1.Allocate()
+   at Microsoft.IdentityModel.Tokens.SymmetricSignatureProvider.GetKeyedHashAlgorithm(Byte[] keyBytes, String algorithm)
+   at Microsoft.IdentityModel.Tokens.SymmetricSignatureProvider.Sign(Byte[] input)
+   at Microsoft.IdentityModel.JsonWebTokens.JwtTokenUtilities.CreateEncodedSignature(String input, SigningCredentials signingCredentials)
+   at System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler.WriteToken(SecurityToken token)
+   at Hotel.Api.Controllers.AccountController.CreateToken(AppUser user) in C:\Projects\HotelSolution\Hotel.Api\Controllers\AccountController.cs:line 70
+   at Hotel.Api.Controllers.AccountController.Login(LoginDto dto) in C:\Projects\HotelSolution\Hotel.Api\Controllers\AccountController.cs:line 45
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-24 22:21:19.454 +05:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/Account/login - 500 null text/plain; charset=utf-8 329.9616ms
+2025-10-24 22:24:22.395 +05:00 [INF] Application is shutting down...
+2025-10-24 22:24:30.723 +05:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:24:30.763 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:24:30.774 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 22:24:30.789 +05:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-24 22:24:30.806 +05:00 [INF] User profile is available. Using 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-24 22:24:30.843 +05:00 [INF] Now listening on: http://localhost:5000
+2025-10-24 22:24:30.846 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-24 22:24:30.848 +05:00 [INF] Hosting environment: Development
+2025-10-24 22:24:30.849 +05:00 [INF] Content root path: C:\Projects\HotelSolution\Hotel.Api
+2025-10-24 22:24:50.370 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-24 22:24:50.438 +05:00 [INF] HTTP GET /swagger/index.html responded 200 in 50.2266 ms
+2025-10-24 22:24:50.443 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 73.7937ms
+2025-10-24 22:24:50.708 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 22:24:50.800 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 87.2161 ms
+2025-10-24 22:24:50.803 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 95.0789ms
+2025-10-24 22:27:15.924 +05:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/Account/login - application/json 65
+2025-10-24 22:27:15.936 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-10-24 22:27:15.952 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.AccountController.Login (Hotel.Api)'
+2025-10-24 22:27:15.967 +05:00 [INF] Route matched with {action = "Login", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Hotel.Core.DTOs.Auth.LoginDto) on controller Hotel.Api.Controllers.AccountController (Hotel.Api).
+2025-10-24 22:27:16.156 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='?' (Size = 19)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."Email", "a"."EmailConfirmed", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2025-10-24 22:27:16.311 +05:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-24 22:27:16.320 +05:00 [INF] Executed action Hotel.Api.Controllers.AccountController.Login (Hotel.Api) in 347.093ms
+2025-10-24 22:27:16.326 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.AccountController.Login (Hotel.Api)'
+2025-10-24 22:27:16.327 +05:00 [INF] HTTP POST /api/Account/login responded 200 in 391.9811 ms
+2025-10-24 22:27:16.332 +05:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/Account/login - 200 null application/json; charset=utf-8 407.6434ms
+2025-10-24 22:28:39.267 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 22:28:39.281 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 8.7651 ms
+2025-10-24 22:28:39.285 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 17.7074ms
+2025-10-24 22:28:39.486 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/favicon.ico - null null
+2025-10-24 22:28:39.492 +05:00 [INF] HTTP GET /favicon.ico responded 404 in 1.8730 ms
+2025-10-24 22:28:39.497 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/favicon.ico - 404 0 null 10.3039ms
+2025-10-24 22:28:39.501 +05:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/favicon.ico, Response status code: 404
+2025-10-24 22:34:39.608 +05:00 [INF] Application is shutting down...
+2025-10-24 22:34:48.987 +05:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:34:49.029 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:34:49.040 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 22:34:49.054 +05:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-24 22:34:49.070 +05:00 [INF] User profile is available. Using 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-24 22:34:49.107 +05:00 [INF] Now listening on: http://localhost:5000
+2025-10-24 22:34:49.109 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-24 22:34:49.111 +05:00 [INF] Hosting environment: Development
+2025-10-24 22:34:49.112 +05:00 [INF] Content root path: C:\Projects\HotelSolution\Hotel.Api
+2025-10-24 22:34:52.533 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-24 22:34:52.602 +05:00 [INF] HTTP GET /swagger/index.html responded 200 in 50.5699 ms
+2025-10-24 22:34:52.608 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 74.774ms
+2025-10-24 22:34:52.807 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 22:34:52.894 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 81.0673 ms
+2025-10-24 22:34:52.898 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 91.1687ms
+2025-10-24 22:38:00.353 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/Products - null null
+2025-10-24 22:38:00.361 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-10-24 22:38:00.419 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 22:38:00.431 +05:00 [INF] Route matched with {action = "GetAll", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[Hotel.Core.Entities.Product]]] GetAll() on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 22:38:00.561 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+2025-10-24 22:38:00.570 +05:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Hotel.Core.Entities.Product, Hotel.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-24 22:38:00.587 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api) in 150.2168ms
+2025-10-24 22:38:00.590 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 22:38:00.595 +05:00 [INF] HTTP GET /api/Products responded 200 in 235.0168 ms
+2025-10-24 22:38:00.601 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/Products - 200 null application/json; charset=utf-8 247.5525ms
+2025-10-24 22:40:49.536 +05:00 [INF] Application is shutting down...
+2025-10-24 22:40:54.996 +05:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:40:55.037 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 22:40:55.049 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 22:40:55.062 +05:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-24 22:40:55.078 +05:00 [INF] User profile is available. Using 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-24 22:40:55.116 +05:00 [INF] Now listening on: http://localhost:5000
+2025-10-24 22:40:55.119 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-24 22:40:55.120 +05:00 [INF] Hosting environment: Development
+2025-10-24 22:40:55.121 +05:00 [INF] Content root path: C:\Projects\HotelSolution\Hotel.Api
+2025-10-24 22:40:57.437 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-24 22:40:57.506 +05:00 [INF] HTTP GET /swagger/index.html responded 200 in 50.4441 ms
+2025-10-24 22:40:57.512 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 75.2602ms
+2025-10-24 22:40:57.720 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 22:40:57.813 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 87.5935 ms
+2025-10-24 22:40:57.817 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 97.2371ms
+2025-10-24 22:43:42.811 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/Products - null null
+2025-10-24 22:43:42.817 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-10-24 22:43:42.833 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 22:43:42.849 +05:00 [INF] Route matched with {action = "GetAll", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[Hotel.Core.Entities.Product]]] GetAll() on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 22:43:42.992 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+2025-10-24 22:43:43.000 +05:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Hotel.Core.Entities.Product, Hotel.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-24 22:43:43.018 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api) in 152.8488ms
+2025-10-24 22:43:43.025 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 22:43:43.026 +05:00 [INF] HTTP GET /api/Products responded 200 in 209.6197 ms
+2025-10-24 22:43:43.032 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/Products - 200 null application/json; charset=utf-8 221.0018ms
+2025-10-24 22:43:45.202 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/Products - null null
+2025-10-24 22:43:45.208 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 22:43:45.210 +05:00 [INF] Route matched with {action = "GetAll", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[Hotel.Core.Entities.Product]]] GetAll() on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 22:43:45.262 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+2025-10-24 22:43:45.268 +05:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Hotel.Core.Entities.Product, Hotel.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-24 22:43:45.270 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api) in 51.8755ms
+2025-10-24 22:43:45.276 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 22:43:45.278 +05:00 [INF] HTTP GET /api/Products responded 200 in 70.7783 ms
+2025-10-24 22:43:45.280 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/Products - 200 null application/json; charset=utf-8 78.5426ms
+2025-10-24 22:44:58.697 +05:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/Products - application/json 74
+2025-10-24 22:44:58.714 +05:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-10-24 22:44:58.719 +05:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-10-24 22:44:58.723 +05:00 [INF] HTTP POST /api/Products responded 401 in 21.1304 ms
+2025-10-24 22:44:58.726 +05:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/Products - 401 0 null 28.8904ms
+2025-10-24 22:45:48.309 +05:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/Products - application/json 74
+2025-10-24 22:45:48.356 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.Create (Hotel.Api)'
+2025-10-24 22:45:48.365 +05:00 [INF] Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Hotel.Core.Entities.Product]] Create(Hotel.Core.DTOs.ProductDto) on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 22:45:48.492 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 11), @p1='?' (Size = 7), @p2='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Products" ("Description", "Name", "Price")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+2025-10-24 22:45:48.515 +05:00 [INF] Product created: {"Id":1,"Name":"Shampoo","Price":19.99,"Description":"Travel size","$type":"Product"}
+2025-10-24 22:45:48.522 +05:00 [INF] Executing CreatedAtActionResult, writing value of type 'Hotel.Core.Entities.Product'.
+2025-10-24 22:45:48.537 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.Create (Hotel.Api) in 160.9236ms
+2025-10-24 22:45:48.545 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.Create (Hotel.Api)'
+2025-10-24 22:45:48.547 +05:00 [INF] HTTP POST /api/Products responded 201 in 225.5435 ms
+2025-10-24 22:45:48.551 +05:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/Products - 201 null application/json; charset=utf-8 241.6045ms
+2025-10-24 22:49:08.772 +05:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5000/api/Products/1 - application/json 91
+2025-10-24 22:49:08.778 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.Update (Hotel.Api)'
+2025-10-24 22:49:08.792 +05:00 [INF] Route matched with {action = "Update", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(Int32, Hotel.Core.DTOs.ProductDto) on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 22:49:08.868 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+WHERE "p"."Id" = @__p_0
+LIMIT 1
+2025-10-24 22:49:08.878 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[@p3='?' (DbType = Int32), @p0='?' (Size = 20), @p1='?' (Size = 15), @p2='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Products" SET "Description" = @p0, "Name" = @p1, "Price" = @p2
+WHERE "Id" = @p3
+RETURNING 1;
+2025-10-24 22:49:08.893 +05:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-10-24 22:49:08.895 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.Update (Hotel.Api) in 91.9316ms
+2025-10-24 22:49:08.898 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.Update (Hotel.Api)'
+2025-10-24 22:49:08.899 +05:00 [INF] HTTP PUT /api/Products/1 responded 204 in 122.6550 ms
+2025-10-24 22:49:08.902 +05:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5000/api/Products/1 - 204 null null 129.7861ms
+2025-10-24 22:49:34.550 +05:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5000/api/Products/1 - null null
+2025-10-24 22:49:34.557 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.Delete (Hotel.Api)'
+2025-10-24 22:49:34.561 +05:00 [INF] Route matched with {action = "Delete", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Delete(Int32) on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 22:49:34.573 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+WHERE "p"."Id" = @__p_0
+LIMIT 1
+2025-10-24 22:49:34.588 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "Products"
+WHERE "Id" = @p0
+RETURNING 1;
+2025-10-24 22:49:34.615 +05:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-10-24 22:49:34.618 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.Delete (Hotel.Api) in 47.6282ms
+2025-10-24 22:49:34.620 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.Delete (Hotel.Api)'
+2025-10-24 22:49:34.621 +05:00 [INF] HTTP DELETE /api/Products/1 responded 204 in 64.7271 ms
+2025-10-24 22:49:34.623 +05:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5000/api/Products/1 - 204 null null 72.809ms
+2025-10-24 23:00:57.867 +05:00 [INF] Application is shutting down...
+2025-10-24 23:04:33.242 +05:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:04:33.331 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+2025-10-24 23:04:33.337 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:04:33.348 +05:00 [INF] Applying migration '20251024171611_InitialCreate'.
+2025-10-24 23:04:33.380 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoles" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetRoles" PRIMARY KEY,
+    "Name" TEXT NULL,
+    "NormalizedName" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL
+);
+2025-10-24 23:04:33.383 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUsers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetUsers" PRIMARY KEY,
+    "UserName" TEXT NULL,
+    "NormalizedUserName" TEXT NULL,
+    "Email" TEXT NULL,
+    "NormalizedEmail" TEXT NULL,
+    "EmailConfirmed" INTEGER NOT NULL,
+    "PasswordHash" TEXT NULL,
+    "SecurityStamp" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL,
+    "PhoneNumber" TEXT NULL,
+    "PhoneNumberConfirmed" INTEGER NOT NULL,
+    "TwoFactorEnabled" INTEGER NOT NULL,
+    "LockoutEnd" TEXT NULL,
+    "LockoutEnabled" INTEGER NOT NULL,
+    "AccessFailedCount" INTEGER NOT NULL
+);
+2025-10-24 23:04:33.387 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Products" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "Price" decimal(18,2) NOT NULL,
+    "Description" TEXT NULL
+);
+2025-10-24 23:04:33.396 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoleClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetRoleClaims" PRIMARY KEY AUTOINCREMENT,
+    "RoleId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetRoleClaims_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:04:33.406 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetUserClaims" PRIMARY KEY AUTOINCREMENT,
+    "UserId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetUserClaims_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:04:33.412 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserLogins" (
+    "LoginProvider" TEXT NOT NULL,
+    "ProviderKey" TEXT NOT NULL,
+    "ProviderDisplayName" TEXT NULL,
+    "UserId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserLogins" PRIMARY KEY ("LoginProvider", "ProviderKey"),
+    CONSTRAINT "FK_AspNetUserLogins_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:04:33.420 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserRoles" (
+    "UserId" TEXT NOT NULL,
+    "RoleId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserRoles" PRIMARY KEY ("UserId", "RoleId"),
+    CONSTRAINT "FK_AspNetUserRoles_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_AspNetUserRoles_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:04:33.428 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserTokens" (
+    "UserId" TEXT NOT NULL,
+    "LoginProvider" TEXT NOT NULL,
+    "Name" TEXT NOT NULL,
+    "Value" TEXT NULL,
+    CONSTRAINT "PK_AspNetUserTokens" PRIMARY KEY ("UserId", "LoginProvider", "Name"),
+    CONSTRAINT "FK_AspNetUserTokens_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:04:33.438 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetRoleClaims_RoleId" ON "AspNetRoleClaims" ("RoleId");
+2025-10-24 23:04:33.447 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "RoleNameIndex" ON "AspNetRoles" ("NormalizedName");
+2025-10-24 23:04:33.451 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserClaims_UserId" ON "AspNetUserClaims" ("UserId");
+2025-10-24 23:04:33.457 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserLogins_UserId" ON "AspNetUserLogins" ("UserId");
+2025-10-24 23:04:33.462 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserRoles_RoleId" ON "AspNetUserRoles" ("RoleId");
+2025-10-24 23:04:33.471 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "EmailIndex" ON "AspNetUsers" ("NormalizedEmail");
+2025-10-24 23:04:33.477 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "UserNameIndex" ON "AspNetUsers" ("NormalizedUserName");
+2025-10-24 23:04:33.488 +05:00 [ERR] Failed executing DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20251024171611_InitialCreate', '8.0.8');
+2025-10-24 23:06:15.114 +05:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:06:15.203 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+2025-10-24 23:06:15.208 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:06:15.221 +05:00 [INF] Applying migration '20251024171611_InitialCreate'.
+2025-10-24 23:06:15.254 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoles" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetRoles" PRIMARY KEY,
+    "Name" TEXT NULL,
+    "NormalizedName" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL
+);
+2025-10-24 23:06:15.260 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUsers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetUsers" PRIMARY KEY,
+    "UserName" TEXT NULL,
+    "NormalizedUserName" TEXT NULL,
+    "Email" TEXT NULL,
+    "NormalizedEmail" TEXT NULL,
+    "EmailConfirmed" INTEGER NOT NULL,
+    "PasswordHash" TEXT NULL,
+    "SecurityStamp" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL,
+    "PhoneNumber" TEXT NULL,
+    "PhoneNumberConfirmed" INTEGER NOT NULL,
+    "TwoFactorEnabled" INTEGER NOT NULL,
+    "LockoutEnd" TEXT NULL,
+    "LockoutEnabled" INTEGER NOT NULL,
+    "AccessFailedCount" INTEGER NOT NULL
+);
+2025-10-24 23:06:15.266 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Products" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "Price" decimal(18,2) NOT NULL,
+    "Description" TEXT NULL
+);
+2025-10-24 23:06:15.273 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoleClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetRoleClaims" PRIMARY KEY AUTOINCREMENT,
+    "RoleId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetRoleClaims_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:06:15.289 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetUserClaims" PRIMARY KEY AUTOINCREMENT,
+    "UserId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetUserClaims_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:06:15.298 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserLogins" (
+    "LoginProvider" TEXT NOT NULL,
+    "ProviderKey" TEXT NOT NULL,
+    "ProviderDisplayName" TEXT NULL,
+    "UserId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserLogins" PRIMARY KEY ("LoginProvider", "ProviderKey"),
+    CONSTRAINT "FK_AspNetUserLogins_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:06:15.307 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserRoles" (
+    "UserId" TEXT NOT NULL,
+    "RoleId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserRoles" PRIMARY KEY ("UserId", "RoleId"),
+    CONSTRAINT "FK_AspNetUserRoles_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_AspNetUserRoles_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:06:15.317 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserTokens" (
+    "UserId" TEXT NOT NULL,
+    "LoginProvider" TEXT NOT NULL,
+    "Name" TEXT NOT NULL,
+    "Value" TEXT NULL,
+    CONSTRAINT "PK_AspNetUserTokens" PRIMARY KEY ("UserId", "LoginProvider", "Name"),
+    CONSTRAINT "FK_AspNetUserTokens_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:06:15.327 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetRoleClaims_RoleId" ON "AspNetRoleClaims" ("RoleId");
+2025-10-24 23:06:15.336 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "RoleNameIndex" ON "AspNetRoles" ("NormalizedName");
+2025-10-24 23:06:15.339 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserClaims_UserId" ON "AspNetUserClaims" ("UserId");
+2025-10-24 23:06:15.349 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserLogins_UserId" ON "AspNetUserLogins" ("UserId");
+2025-10-24 23:06:15.357 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserRoles_RoleId" ON "AspNetUserRoles" ("RoleId");
+2025-10-24 23:06:15.365 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "EmailIndex" ON "AspNetUsers" ("NormalizedEmail");
+2025-10-24 23:06:15.370 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "UserNameIndex" ON "AspNetUsers" ("NormalizedUserName");
+2025-10-24 23:06:15.380 +05:00 [ERR] Failed executing DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20251024171611_InitialCreate', '8.0.8');
+2025-10-24 23:12:08.297 +05:00 [INF] Executed DbCommand (21ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+2025-10-24 23:12:08.390 +05:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+2025-10-24 23:12:08.401 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:12:08.407 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 23:12:08.424 +05:00 [INF] Applying migration '20251024171611_InitialCreate'.
+2025-10-24 23:12:08.456 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoles" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetRoles" PRIMARY KEY,
+    "Name" TEXT NULL,
+    "NormalizedName" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL
+);
+2025-10-24 23:12:08.461 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUsers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_AspNetUsers" PRIMARY KEY,
+    "UserName" TEXT NULL,
+    "NormalizedUserName" TEXT NULL,
+    "Email" TEXT NULL,
+    "NormalizedEmail" TEXT NULL,
+    "EmailConfirmed" INTEGER NOT NULL,
+    "PasswordHash" TEXT NULL,
+    "SecurityStamp" TEXT NULL,
+    "ConcurrencyStamp" TEXT NULL,
+    "PhoneNumber" TEXT NULL,
+    "PhoneNumberConfirmed" INTEGER NOT NULL,
+    "TwoFactorEnabled" INTEGER NOT NULL,
+    "LockoutEnd" TEXT NULL,
+    "LockoutEnabled" INTEGER NOT NULL,
+    "AccessFailedCount" INTEGER NOT NULL
+);
+2025-10-24 23:12:08.465 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Products" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Products" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "Price" decimal(18,2) NOT NULL,
+    "Description" TEXT NULL
+);
+2025-10-24 23:12:08.472 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetRoleClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetRoleClaims" PRIMARY KEY AUTOINCREMENT,
+    "RoleId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetRoleClaims_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:12:08.476 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserClaims" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AspNetUserClaims" PRIMARY KEY AUTOINCREMENT,
+    "UserId" TEXT NOT NULL,
+    "ClaimType" TEXT NULL,
+    "ClaimValue" TEXT NULL,
+    CONSTRAINT "FK_AspNetUserClaims_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:12:08.483 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserLogins" (
+    "LoginProvider" TEXT NOT NULL,
+    "ProviderKey" TEXT NOT NULL,
+    "ProviderDisplayName" TEXT NULL,
+    "UserId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserLogins" PRIMARY KEY ("LoginProvider", "ProviderKey"),
+    CONSTRAINT "FK_AspNetUserLogins_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:12:08.489 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserRoles" (
+    "UserId" TEXT NOT NULL,
+    "RoleId" TEXT NOT NULL,
+    CONSTRAINT "PK_AspNetUserRoles" PRIMARY KEY ("UserId", "RoleId"),
+    CONSTRAINT "FK_AspNetUserRoles_AspNetRoles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "AspNetRoles" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_AspNetUserRoles_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:12:08.497 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AspNetUserTokens" (
+    "UserId" TEXT NOT NULL,
+    "LoginProvider" TEXT NOT NULL,
+    "Name" TEXT NOT NULL,
+    "Value" TEXT NULL,
+    CONSTRAINT "PK_AspNetUserTokens" PRIMARY KEY ("UserId", "LoginProvider", "Name"),
+    CONSTRAINT "FK_AspNetUserTokens_AspNetUsers_UserId" FOREIGN KEY ("UserId") REFERENCES "AspNetUsers" ("Id") ON DELETE CASCADE
+);
+2025-10-24 23:12:08.503 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetRoleClaims_RoleId" ON "AspNetRoleClaims" ("RoleId");
+2025-10-24 23:12:08.507 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "RoleNameIndex" ON "AspNetRoles" ("NormalizedName");
+2025-10-24 23:12:08.513 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserClaims_UserId" ON "AspNetUserClaims" ("UserId");
+2025-10-24 23:12:08.516 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserLogins_UserId" ON "AspNetUserLogins" ("UserId");
+2025-10-24 23:12:08.524 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_AspNetUserRoles_RoleId" ON "AspNetUserRoles" ("RoleId");
+2025-10-24 23:12:08.528 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "EmailIndex" ON "AspNetUsers" ("NormalizedEmail");
+2025-10-24 23:12:08.533 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "UserNameIndex" ON "AspNetUsers" ("NormalizedUserName");
+2025-10-24 23:12:08.536 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20251024171611_InitialCreate', '8.0.8');
+2025-10-24 23:13:05.039 +05:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:13:05.080 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2025-10-24 23:13:05.091 +05:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2025-10-24 23:13:05.112 +05:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-24 23:13:05.128 +05:00 [INF] User profile is available. Using 'C:\Users\Bakontea\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-24 23:13:05.164 +05:00 [INF] Now listening on: http://localhost:5000
+2025-10-24 23:13:05.167 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-24 23:13:05.168 +05:00 [INF] Hosting environment: Development
+2025-10-24 23:13:05.169 +05:00 [INF] Content root path: C:\Projects\HotelSolution\Hotel.Api
+2025-10-24 23:13:13.993 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-24 23:13:14.059 +05:00 [INF] HTTP GET /swagger/index.html responded 200 in 47.8392 ms
+2025-10-24 23:13:14.064 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 71.6575ms
+2025-10-24 23:13:14.268 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 23:13:14.359 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 85.6113 ms
+2025-10-24 23:13:14.361 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 93.132ms
+2025-10-24 23:17:44.940 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-24 23:17:44.945 +05:00 [INF] HTTP GET /swagger/index.html responded 200 in 0.7286 ms
+2025-10-24 23:17:44.948 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 200 null text/html;charset=utf-8 8.0984ms
+2025-10-24 23:17:45.168 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-24 23:17:45.177 +05:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 5.6720 ms
+2025-10-24 23:17:45.179 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 11.6598ms
+2025-10-24 23:19:17.845 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/Products - null null
+2025-10-24 23:19:17.855 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-10-24 23:19:17.907 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 23:19:17.919 +05:00 [INF] Route matched with {action = "GetAll", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[Hotel.Core.Entities.Product]]] GetAll() on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 23:19:18.057 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+2025-10-24 23:19:18.066 +05:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Hotel.Core.Entities.Product, Hotel.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-24 23:19:18.083 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api) in 150.8534ms
+2025-10-24 23:19:18.091 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 23:19:18.092 +05:00 [INF] HTTP GET /api/Products responded 200 in 238.1114 ms
+2025-10-24 23:19:18.098 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/Products - 200 null application/json; charset=utf-8 253.0581ms
+2025-10-24 23:20:01.122 +05:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/Products - application/json 74
+2025-10-24 23:20:01.139 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.Create (Hotel.Api)'
+2025-10-24 23:20:01.147 +05:00 [INF] Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Hotel.Core.Entities.Product]] Create(Hotel.Core.DTOs.ProductDto) on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 23:20:01.309 +05:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 11), @p1='?' (Size = 7), @p2='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Products" ("Description", "Name", "Price")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+2025-10-24 23:20:01.341 +05:00 [INF] Product created: {"Id":1,"Name":"Shampoo","Price":19.99,"Description":"Travel size","$type":"Product"}
+2025-10-24 23:20:01.348 +05:00 [INF] Executing CreatedAtActionResult, writing value of type 'Hotel.Core.Entities.Product'.
+2025-10-24 23:20:01.366 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.Create (Hotel.Api) in 204.2365ms
+2025-10-24 23:20:01.376 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.Create (Hotel.Api)'
+2025-10-24 23:20:01.379 +05:00 [INF] HTTP POST /api/Products responded 201 in 245.4828 ms
+2025-10-24 23:20:01.381 +05:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/Products - 201 null application/json; charset=utf-8 258.528ms
+2025-10-24 23:20:34.064 +05:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/Products - null null
+2025-10-24 23:20:34.071 +05:00 [INF] Executing endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 23:20:34.075 +05:00 [INF] Route matched with {action = "GetAll", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[Hotel.Core.Entities.Product]]] GetAll() on controller Hotel.Api.Controllers.ProductsController (Hotel.Api).
+2025-10-24 23:20:34.084 +05:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "p"."Id", "p"."Description", "p"."Name", "p"."Price"
+FROM "Products" AS "p"
+2025-10-24 23:20:34.093 +05:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Hotel.Core.Entities.Product, Hotel.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-24 23:20:34.096 +05:00 [INF] Executed action Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api) in 14.9924ms
+2025-10-24 23:20:34.101 +05:00 [INF] Executed endpoint 'Hotel.Api.Controllers.ProductsController.GetAll (Hotel.Api)'
+2025-10-24 23:20:34.105 +05:00 [INF] HTTP GET /api/Products responded 200 in 36.5521 ms
+2025-10-24 23:20:34.107 +05:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/Products - 200 null application/json; charset=utf-8 42.6817ms

@@ -1,0 +1,17 @@
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.csproj.AssemblyReference.cache
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.AssemblyInfoInputs.cache
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.AssemblyInfo.cs
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Projects\HotelSolution\Hotel.Infrastructure\bin\Debug\net8.0\Hotel.Infrastructure.deps.json
+C:\Projects\HotelSolution\Hotel.Infrastructure\bin\Debug\net8.0\Hotel.Infrastructure.runtimeconfig.json
+C:\Projects\HotelSolution\Hotel.Infrastructure\bin\Debug\net8.0\Hotel.Infrastructure.dll
+C:\Projects\HotelSolution\Hotel.Infrastructure\bin\Debug\net8.0\Hotel.Infrastructure.pdb
+C:\Projects\HotelSolution\Hotel.Infrastructure\bin\Debug\net8.0\Hotel.Core.dll
+C:\Projects\HotelSolution\Hotel.Infrastructure\bin\Debug\net8.0\Hotel.Core.pdb
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.csproj.CopyComplete
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.dll
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\refint\Hotel.Infrastructure.dll
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.pdb
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\Hotel.Infrastructure.genruntimeconfig.cache
+C:\Projects\HotelSolution\Hotel.Infrastructure\obj\Debug\net8.0\ref\Hotel.Infrastructure.dll
